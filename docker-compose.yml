@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: teams-assistant-db
+    environment:
+      POSTGRES_DB: teams_assistant
+      POSTGRES_USER: teams
+      POSTGRES_PASSWORD: teams
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

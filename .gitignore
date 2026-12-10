@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Added ###
+.DS_Store
+.env
+__pycache__/
+.venv/
+*.mp4
+*.mov
+*.safetensors
