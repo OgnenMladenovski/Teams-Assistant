@@ -27,7 +27,7 @@ public class UserController {
     public String create(@RequestParam String email,
                          @RequestParam String username,
                          @RequestParam String password,
-                         @RequestParam(required = false) String fullName,
+                         @RequestParam String fullName,
                          RedirectAttributes redirect) {
         try {
             userService.create(email, username, password, fullName);

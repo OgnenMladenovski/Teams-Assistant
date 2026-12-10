@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${meeting.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 th:text="${meeting.title}"></h1>
+    <p class="text-muted">
+        <span th:text="${#temporals.format(meeting.scheduledAt, 'dd.MM.yyyy HH:mm')}"></span>
+        · организатор: <span th:text="${meeting.organizer.username}"></span>
+    </p>
+    <p th:text="${meeting.description}"></p>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header fw-bold">Дневен ред</div>
+                <div class="card-body">
+                    <div th:if="${meeting.processedDocument != null}">
+                        <pre class="bg-light p-2" style="white-space: pre-wrap"
+                             th:text="${meeting.processedDocument.content}"></pre>
+                        <small class="text-muted">Од документи:
+                            <span th:text="${#strings.listJoin(meeting.processedDocument.sourceFileNames, ', ')}"></span>
+                        </small>
+                        <hr>
+                    </div>
+                    <form th:action="@{/meetings/{id}/agenda(id=${meeting.id})}" method="post"
+                          enctype="multipart/form-data">
+                        <label class="form-label">Влезни документи (PDF, слики...)</label>
+                        <input type="file" name="documents" multiple class="form-control mb-2" required>
+                        <button class="btn btn-outline-primary">Генерирај дневен ред</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header fw-bold">Сумаризација</div>
+                <div class="card-body">
+                    <div th:if="${meeting.summary != null}">
+                        <pre class="bg-light p-2" style="white-space: pre-wrap"
+                             th:text="${meeting.summary.content}"></pre>
+                        <small class="text-muted">Од видео: <span th:text="${meeting.summary.sourceVideoName}"></span></small>
+                        <hr>
+                    </div>
+                    <form th:action="@{/meetings/{id}/summary(id=${meeting.id})}" method="post"
+                          enctype="multipart/form-data">
+                        <label class="form-label">Видео од состанокот</label>
+                        <input type="file" name="video" accept="video/*,audio/*" class="form-control mb-2" required>
+                        <button class="btn btn-outline-primary">Генерирај сумаризација</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <form class="mt-4" th:action="@{/meetings/{id}/delete(id=${meeting.id})}" method="post"
+          onsubmit="return confirm('Да се избрише состанокот?')">
+        <button class="btn btn-outline-danger btn-sm">Избриши состанок</button>
+    </form>
+</main>
+</body>
+</html>

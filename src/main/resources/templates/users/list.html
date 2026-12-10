@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Корисници')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <h1 class="mb-3">Корисници</h1>
+
+    <table class="table">
+        <thead><tr><th>Корисничко име</th><th>Email</th><th>Име</th></tr></thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.email}"></td>
+            <td th:text="${u.fullName}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h4 class="mt-4">Нов корисник</h4>
+    <form th:action="@{/users}" method="post" class="row g-2" style="max-width: 640px">
+        <div class="col-md-6"><input name="email" type="email" class="form-control" placeholder="Email" required></div>
+        <div class="col-md-6"><input name="username" class="form-control" placeholder="Корисничко име" required></div>
+        <div class="col-md-6"><input name="password" type="password" class="form-control" placeholder="Лозинка" required></div>
+        <div class="col-md-6"><input name="fullName" class="form-control" placeholder="Име и презиме" required></div>
+        <div class="col-12"><button class="btn btn-primary">Додај</button></div>
+    </form>
+</main>
+</body>
+</html>
